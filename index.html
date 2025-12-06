@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Farmers Fray - A modern browser MOBA × RTS hybrid game">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Farmers Fray</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="scoreboard" class="hidden"></div>
+    <main>
+        <canvas id="gameCanvas"></canvas>
+
+        <section id="minimap-container">
+            <canvas id="minimapCanvas"></canvas>
+        </section>
+
+        <section id="toprightUI">
+            <div class="resourceDisplay">
+                <span class="label">Resources:</span>
+                <span id="resourceValue" class="resourceValue">0</span>
+            </div>
+            <div class="supplyDisplay">
+                <span class="label">Supply:</span>
+                <span id="supplyValue" class="supplyValue">0/10</span>
+            </div>
+            <div class="timerDisplay">
+                <span class="label">Time:</span>
+                <span id="gameTimer" class="timerValue">00:00</span>
+            </div>
+        </section>
+
+        <section id="playerControls" class="hidden">
+            <div class="team-group">
+                <div class="team-label">Team 1</div>
+                <button id="player1Btn" class="playerBtn active team1">Player 1 (1)</button>
+                <button id="player2Btn" class="playerBtn team1">Player 2 (2)</button>
+            </div>
+
+            <div class="team-group">
+                <div class="team-label">Team 2</div>
+                <button id="player3Btn" class="playerBtn team2">Player 3 (3)</button>
+                <button id="player4Btn" class="playerBtn team2">Player 4 (4)</button>
+            </div>
+
+            <div class="team-group">
+                <div class="team-label">Team 3</div>
+                <button id="player5Btn" class="playerBtn team3">Player 5 (5)</button>
+                <button id="player6Btn" class="playerBtn team3">Player 6 (6)</button>
+            </div>
+
+            <div class="team-group">
+                <div class="team-label">Team 4</div>
+                <button id="player7Btn" class="playerBtn team4">Player 7 (7)</button>
+                <button id="player8Btn" class="playerBtn team4">Player 8 (8)</button>
+            </div>
+        </section>
+
+        <section id="performanceMonitor" class="hidden">
+            <div class="monitorLine">FPS: <span id="fpsCounter">0</span></div>
+            <div class="monitorLine">Frame Time: <span id="frameTime">0</span>ms</div>
+            <div class="monitorLine">Memory: <span id="memoryUsage">0</span>MB</div>
+        </section>
+
+        <!-- Chat Overlay -->
+        <section id="chatOverlay">
+            <div id="chatMessages"></div>
+            <div id="chatInputContainer" class="hidden">
+                <span id="chatPrefix">[All]</span>
+                <input type="text" id="chatInput" placeholder="Type your message..." maxlength="200">
+            </div>
+        </section>
+
+        <!-- Pregame Pause Overlay -->
+        <section id="pregameOverlay" class="pregame-overlay">
+            <div class="pregame-panel">
+                <h2 class="pregame-title">Waiting for Players</h2>
+
+                <div class="pregame-actions">
+                    <button id="pregameNotReadyBtn" class="pregame-btn ghost">Not Ready</button>
+                    <button id="pregameReadyBtn" class="pregame-btn outline">Ready</button>
+                    <button id="pregameGoBtn" class="pregame-btn solid">Let's Go!</button>
+                </div>
+
+                <p id="pregameCountdown" class="pregame-countdown"></p>
+
+                <div class="pregame-ready-wrap">
+                    <div id="pregameReadyList" class="pregame-ready-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="ui-system.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
